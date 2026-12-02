@@ -1,0 +1,123 @@
+---
+// Conceptual, light/dark-theme-compatible SVG architecture diagram for Identity & Access Management
+---
+<figure class="arch-diagram-wrap">
+  <div class="arch-legend" aria-label="Diagram legend">
+    <span class="arch-legend-item">
+      <span class="legend-line legend-solid" aria-hidden="true"></span>
+      <span>Academic lab directory &amp; protocol interactions</span>
+    </span>
+    <span class="arch-legend-item">
+      <span class="legend-line legend-dashed" aria-hidden="true"></span>
+      <span>Studied cloud identity concepts (non-production)</span>
+    </span>
+  </div>
+
+  <div class="arch-svg-scroll">
+    <svg
+      viewBox="0 0 820 532"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="arch-svg"
+      role="img"
+      aria-labelledby="iam-arch-title iam-arch-desc"
+    >
+      <title id="iam-arch-title">Identity &amp; Access Management Conceptual Academic Architecture Diagram</title>
+      <desc id="iam-arch-desc">
+        Conceptual academic identity architecture illustrating Windows Server Active Directory with Organizational Units, Users and Groups, and Group Policy, interacting with Kerberos authentication, LDAP directory protocol, and Python ldap3 scripting, separated from studied Microsoft Entra ID cloud identity concepts.
+      </desc>
+
+      <defs>
+        <pattern id="iam-arch-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.08" />
+        </pattern>
+      </defs>
+
+      <!-- Subtle background grid -->
+      <rect x="8" y="8" width="804" height="516" rx="16" class="arch-canvas" />
+      <rect x="8" y="8" width="804" height="516" rx="16" fill="url(#iam-arch-grid)" />
+
+      <!-- ==================== ZONE 1: ACADEMIC LAB DIRECTORY ==================== -->
+      <rect x="24" y="24" width="772" height="282" rx="12" class="arch-zone-existing" />
+      <text x="44" y="48" class="arch-zone-label">ACADEMIC LAB ENVIRONMENT — ACTIVE DIRECTORY &amp; LDAP AUTOMATION</text>
+
+      <!-- Protocol Links between Active Directory and Right-Hand Components -->
+      <path d="M484 110 H564" class="arch-link-solid" />
+      <text x="524" y="100" text-anchor="middle" class="arch-node-sub">Kerberos</text>
+
+      <path d="M484 210 H564" class="arch-link-solid" />
+      <text x="524" y="200" text-anchor="middle" class="arch-node-sub">LDAP</text>
+
+      <!-- Windows Server Active Directory Container -->
+      <g>
+        <rect x="44" y="68" width="440" height="184" rx="10" class="arch-node-box" />
+        <rect x="60" y="82" width="408" height="54" rx="8" class="arch-node-accent" />
+        <text x="264" y="106" text-anchor="middle" class="arch-node-title-accent">Windows Server Active Directory</text>
+        <text x="264" y="124" text-anchor="middle" class="arch-node-sub-accent">Academic Lab Domain Services</text>
+
+        <rect x="60" y="154" width="128" height="80" rx="8" class="arch-service-box" />
+        <text x="124" y="189" text-anchor="middle" class="arch-node-title">OUs</text>
+        <text x="124" y="209" text-anchor="middle" class="arch-node-sub">Org Hierarchy</text>
+
+        <rect x="200" y="154" width="128" height="80" rx="8" class="arch-service-box" />
+        <text x="264" y="189" text-anchor="middle" class="arch-node-title">Users &amp; Groups</text>
+        <text x="264" y="209" text-anchor="middle" class="arch-node-sub">RBAC &amp; Access</text>
+
+        <rect x="340" y="154" width="128" height="80" rx="8" class="arch-service-box" />
+        <text x="404" y="189" text-anchor="middle" class="arch-node-title">Group Policy</text>
+        <text x="404" y="209" text-anchor="middle" class="arch-node-sub">GPO Baselines</text>
+      </g>
+
+      <!-- Auth & Directory Protocols -->
+      <g>
+        <rect x="564" y="72" width="210" height="76" rx="10" class="arch-node-box" />
+        <text x="669" y="104" text-anchor="middle" class="arch-node-title">Kerberos &amp; LDAP</text>
+        <text x="669" y="124" text-anchor="middle" class="arch-node-sub">Auth &amp; Directory Protocols</text>
+      </g>
+
+      <!-- Python (ldap3) Scripting -->
+      <g>
+        <rect x="564" y="172" width="210" height="76" rx="10" class="arch-node-box" />
+        <text x="669" y="204" text-anchor="middle" class="arch-node-title">Python (ldap3)</text>
+        <text x="669" y="224" text-anchor="middle" class="arch-node-sub">LDAP Scripting &amp; Queries</text>
+      </g>
+
+      <text x="44" y="286" class="arch-node-sub">
+        Academic lab scope: test domain administration, policy baselines, authentication protocols, and scripted LDAP queries.
+      </text>
+
+      <!-- ==================== ZONE 2: STUDIED CLOUD IDENTITY CONCEPTS ==================== -->
+      <path d="M410 306 V346" class="arch-link-dashed" />
+      <text x="422" y="330" class="arch-node-sub">Conceptual Cloud Identity Study</text>
+
+      <rect x="24" y="346" width="772" height="162" rx="12" class="arch-zone-planned" />
+      <text x="44" y="372" class="arch-zone-label-planned">MICROSOFT ENTRA ID — STUDIED CLOUD IDENTITY CONCEPTS (ACADEMIC LAB / NON-PRODUCTION)</text>
+
+      <!-- Dashed Connectors Inside Studied Cloud Concepts Zone -->
+      <path d="M274 438 H314" class="arch-link-dashed" />
+      <path d="M532 438 H558" class="arch-link-dashed" />
+
+      <g>
+        <rect x="44" y="396" width="230" height="84" rx="8" class="arch-planned-box" />
+        <text x="159" y="431" text-anchor="middle" class="arch-node-title">Microsoft Entra ID</text>
+        <text x="159" y="452" text-anchor="middle" class="arch-node-sub">Cloud Identity Concepts</text>
+      </g>
+
+      <g>
+        <rect x="314" y="396" width="218" height="84" rx="8" class="arch-planned-box" />
+        <text x="423" y="431" text-anchor="middle" class="arch-node-title">Cloud Access &amp; RBAC</text>
+        <text x="423" y="452" text-anchor="middle" class="arch-node-sub">Studied Role Models</text>
+      </g>
+
+      <g>
+        <rect x="558" y="396" width="218" height="84" rx="8" class="arch-planned-box" />
+        <text x="667" y="431" text-anchor="middle" class="arch-node-title">Hybrid Identity Concepts</text>
+        <text x="667" y="452" text-anchor="middle" class="arch-node-sub">Directory Sync &amp; MFA Study</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="arch-caption">
+    Conceptual academic identity architecture illustrating Windows Server Active Directory lab administration (OUs, Users &amp; Groups, Group Policy, Kerberos, LDAP, and Python ldap3 scripting) alongside studied Microsoft Entra ID cloud identity concepts. Academic lab scope only — not a production deployment.
+  </figcaption>
+</figure>

@@ -1,0 +1,20 @@
+---
+import { siteConfig } from '../data/siteConfig';
+---
+<section id="experience" class="section-block" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="section-heading">Experience &amp; Education</h2>
+  <div class="experience-list">
+    {siteConfig.experience.map((item) => (
+      <article class="experience-item">
+        <div class="exp-period">{item.period}</div>
+        <div>
+          <div class="exp-header">
+            <h3 class="exp-org">{item.organization}</h3>
+            <span class="exp-role">{item.role}</span>
+          </div>
+          <p class="exp-summary">{item.summary}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProxmoxArchitectureDiagram from '../../components/ProxmoxArchitectureDiagram.astro';
+import NetworkArchitectureDiagram from '../../components/diagrams/NetworkArchitectureDiagram.astro';
+import WazuhArchitectureDiagram from '../../components/diagrams/WazuhArchitectureDiagram.astro';
+import HyperVArchitectureDiagram from '../../components/diagrams/HyperVArchitectureDiagram.astro';
+import IamArchitectureDiagram from '../../components/diagrams/IamArchitectureDiagram.astro';
+import HybridCloudArchitectureDiagram from '../../components/diagrams/HybridCloudArchitectureDiagram.astro';
+import { siteConfig } from '../../data/siteConfig';
+import { publicProjects, type PortfolioProject } from '../../data/projects';
+
+export function getStaticPaths() {
+  return publicProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+interface Props {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (path: string) => {
+  if (!path || /^(?:https?:|mailto:|tel:|#)/i.test(path)) return path;
+  return `${base}/${path.replace(/^\/+/, '')}`;
+};
+
+const statusLabel = project.detailLabel || project.status;
+const validGallery = (project.evidenceGallery ?? []).filter((item) =>
+  Boolean(item.imageUrl && item.imageUrl.trim())
+);
+const hasGallery = validGallery.length > 0;
+---
+<BaseLayout title={`${project.title} — ${siteConfig.name}`} description={project.description}>
+  <Header />
+  <main id="main-content" class="site-container detail-main">
+    <a href={withBase('/#projects')} class="back-link">
+      <span aria-hidden="true">←</span>
+      <span>Back to Projects</span>
+    </a>
+
+    <header class="detail-header">
+      <div class="detail-meta-row">
+        <span>{statusLabel}</span>
+      </div>
+      <h1 class="detail-title">{project.title}</h1>
+      <p class="detail-overview">{project.overview}</p>
+    </header>
+
+    {project.diagramKey && (
+      <section class="detail-diagram-section" aria-labelledby="arch-heading">
+        <h2 id="arch-heading" class="detail-section-title">Architecture Diagram</h2>
+        {project.diagramKey === 'proxmox' && <ProxmoxArchitectureDiagram />}
+        {project.diagramKey === 'network' && <NetworkArchitectureDiagram />}
+        {project.diagramKey === 'wazuh' && <WazuhArchitectureDiagram />}
+        {project.diagramKey === 'hyperv' && <HyperVArchitectureDiagram />}
+        {project.diagramKey === 'iam' && <IamArchitectureDiagram />}
+        {project.diagramKey === 'hybrid-cloud' && <HybridCloudArchitectureDiagram />}
+      </section>
+    )}
+
+    <div class="detail-grid">
+      <div>
+        <section class="detail-section" aria-labelledby="obj-heading">
+          <h2 id="obj-heading" class="detail-section-title">Objective</h2>
+          <p class="detail-text">{project.objective}</p>
+        </section>
+
+        <section class="detail-section" aria-labelledby="impl-heading">
+          <h2 id="impl-heading" class="detail-section-title">Implementation &amp; Learning Activities</h2>
+          <ul class="detail-list">
+            {project.implemented.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="detail-section" aria-labelledby="phases-heading">
+          <h2 id="phases-heading" class="detail-section-title">Project Phases</h2>
+          <div class="phase-list">
+            {project.phases.map((p) => (
+              <div class="phase-item">
+                <div class="phase-label">
+                  {p.phase} — <span class="phase-state">{p.state}</span>
+                </div>
+                <p class="phase-detail">{p.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-section" aria-labelledby="future-heading">
+          <h2 id="future-heading" class="detail-section-title">Future Improvements</h2>
+          <ul class="detail-list">
+            {project.futureImprovements.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <aside class="detail-sidebar" aria-label="Project Summary">
+        <div class="sidebar-block">
+          <h2 class="detail-section-title">Technologies Used</h2>
+          <ul class="sidebar-tech-list">
+            {project.technologies.map((tech) => (
+              <li class="sidebar-tech-item">{tech}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sidebar-block">
+          <h2 class="detail-section-title">Current Status</h2>
+          <p class="detail-text">{statusLabel}</p>
+        </div>
+
+        <div class="sidebar-block">
+          <h2 class="detail-section-title">Evidence &amp; Scope</h2>
+          <p class="evidence-box">{project.evidenceNote}</p>
+        </div>
+      </aside>
+    </div>
+
+    {hasGallery && (
+      <section class="evidence-gallery-section" aria-labelledby="gallery-heading">
+        <div class="gallery-header">
+          <h2 id="gallery-heading" class="detail-section-title">Infrastructure Gallery</h2>
+          {project.galleryIntro && (
+            <p class="evidence-box">{project.galleryIntro}</p>
+          )}
+        </div>
+        <div class={`evidence-gallery-grid${validGallery.length === 1 ? ' evidence-gallery-grid--single' : ''}`}>
+          {validGallery.map((item) => {
+            const imgSrc = withBase(item.imageUrl);
+            return (
+              <figure class="evidence-slot-card">
+                <button
+                  type="button"
+                  class="evidence-slot-trigger"
+                  data-lightbox-src={imgSrc}
+                  data-lightbox-alt={item.alt}
+                  data-lightbox-title={item.title}
+                  data-lightbox-caption={item.caption}
+                  aria-label={`Enlarge ${item.title}`}
+                >
+                  <img src={imgSrc} alt={item.alt} class="evidence-slot-img" loading="lazy" />
+                  <span class="evidence-zoom-hint" aria-hidden="true">Click to enlarge</span>
+                </button>
+                <figcaption class="evidence-slot-caption">
+                  <div class="evidence-slot-title">{item.title}</div>
+                  <div class="evidence-slot-desc">{item.caption}</div>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </main>
+
+  {hasGallery && (
+    <div
+      id="evidence-lightbox"
+      class="lightbox-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="lightbox-title"
+      aria-describedby="lightbox-caption"
+    >
+      <div class="lightbox-dialog" tabindex="-1">
+        <div class="lightbox-header">
+          <h3 id="lightbox-title" class="lightbox-title"></h3>
+          <button id="btn-close-lightbox" type="button" class="lightbox-close" aria-label="Close enlarged screenshot">
+            Close ×
+          </button>
+        </div>
+        <div class="lightbox-media-wrap" tabindex="0" aria-label="Enlarged screenshot preview">
+          <img id="lightbox-img" alt="" class="lightbox-img" />
+        </div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  )}
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,102 @@
+---
+// Conceptual, light/dark-theme-compatible SVG architecture diagram for Wazuh Security Monitoring
+---
+<figure class="arch-diagram-wrap">
+  <div class="arch-legend" aria-label="Diagram legend">
+    <span class="arch-legend-item">
+      <span class="legend-line legend-solid" aria-hidden="true"></span>
+      <span>Existing lab deployment</span>
+    </span>
+    <span class="arch-legend-item">
+      <span class="legend-line legend-dashed" aria-hidden="true"></span>
+      <span>Planned capabilities (not yet implemented)</span>
+    </span>
+  </div>
+
+  <div class="arch-svg-scroll">
+    <svg
+      viewBox="0 0 820 500"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="arch-svg"
+      role="img"
+      aria-labelledby="wazuh-arch-title wazuh-arch-desc"
+    >
+      <title id="wazuh-arch-title">Wazuh Security Monitoring Conceptual Architecture Diagram</title>
+      <desc id="wazuh-arch-desc">
+        Conceptual security monitoring architecture distinguishing the existing Proxmox Server hosting a running Wazuh LXC container in a solid upper zone from four planned capabilities in a dashed lower zone: Planned Endpoint Agents, Planned Alert Tuning, Planned Log Correlation, and Planned SIEM Dashboards.
+      </desc>
+
+      <defs>
+        <pattern id="wazuh-arch-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.08" />
+        </pattern>
+      </defs>
+
+      <!-- Subtle background grid -->
+      <rect x="8" y="8" width="804" height="484" rx="16" class="arch-canvas" />
+      <rect x="8" y="8" width="804" height="484" rx="16" fill="url(#wazuh-arch-grid)" />
+
+      <!-- ==================== ZONE 1: EXISTING DEPLOYMENT ==================== -->
+      <rect x="24" y="24" width="772" height="196" rx="12" class="arch-zone-existing" />
+      <text x="44" y="50" class="arch-zone-label">EXISTING DEPLOYMENT (VERIFIED PROXMOX LAB CONTAINER)</text>
+
+      <!-- Solid Link: Proxmox Server -> Running Wazuh LXC Container -->
+      <path d="M340 119 H456" class="arch-link-solid" />
+      <text x="398" y="108" text-anchor="middle" class="arch-node-sub">Hosts LXC</text>
+
+      <g>
+        <rect x="76" y="82" width="264" height="74" rx="10" class="arch-node-box" />
+        <text x="208" y="114" text-anchor="middle" class="arch-node-title">Proxmox Server</text>
+        <text x="208" y="135" text-anchor="middle" class="arch-node-sub">Proxmox VE Hypervisor Host</text>
+      </g>
+
+      <g>
+        <rect x="456" y="82" width="288" height="74" rx="10" class="arch-node-accent" />
+        <text x="600" y="114" text-anchor="middle" class="arch-node-title-accent">Running Wazuh LXC Container</text>
+        <text x="600" y="135" text-anchor="middle" class="arch-node-sub-accent">Container Deployed · Runtime Verified</text>
+      </g>
+
+      <text x="44" y="198" class="arch-node-sub">
+        Verified scope: running LXC container only. Endpoints are not yet enrolled and active threat detection is not claimed.
+      </text>
+
+      <!-- ==================== ZONE 2: PLANNED CAPABILITIES ==================== -->
+      <!-- Clean dashed bridge between Existing Deployment and Planned Capabilities -->
+      <path d="M410 220 V260" class="arch-link-dashed" />
+
+      <rect x="24" y="260" width="772" height="216" rx="12" class="arch-zone-planned" />
+      <text x="44" y="286" class="arch-zone-label-planned">PLANNED SECURITY CAPABILITIES (FUTURE WORK — NOT YET IMPLEMENTED)</text>
+
+      <!-- Row A -->
+      <g>
+        <rect x="44" y="306" width="354" height="66" rx="8" class="arch-planned-box" />
+        <text x="221" y="333" text-anchor="middle" class="arch-node-title">Planned Endpoint Agents</text>
+        <text x="221" y="353" text-anchor="middle" class="arch-node-sub">Future Linux &amp; Windows VM enrollment</text>
+      </g>
+
+      <g>
+        <rect x="422" y="306" width="354" height="66" rx="8" class="arch-planned-box" />
+        <text x="599" y="333" text-anchor="middle" class="arch-node-title">Planned Alert Tuning</text>
+        <text x="599" y="353" text-anchor="middle" class="arch-node-sub">Future baseline rules &amp; noise reduction</text>
+      </g>
+
+      <!-- Row B -->
+      <g>
+        <rect x="44" y="388" width="354" height="66" rx="8" class="arch-planned-box" />
+        <text x="221" y="415" text-anchor="middle" class="arch-node-title">Planned Log Correlation</text>
+        <text x="221" y="435" text-anchor="middle" class="arch-node-sub">Future event normalization &amp; analysis</text>
+      </g>
+
+      <g>
+        <rect x="422" y="388" width="354" height="66" rx="8" class="arch-planned-box" />
+        <text x="599" y="415" text-anchor="middle" class="arch-node-title">Planned SIEM Dashboards</text>
+        <text x="599" y="435" text-anchor="middle" class="arch-node-sub">Future visibility views &amp; triage workflows</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="arch-caption">
+    Conceptual security monitoring diagram distinguishing the verified running Wazuh LXC container on Proxmox VE (solid) from planned future monitoring capabilities (dashed). Endpoints are not yet enrolled.
+  </figcaption>
+</figure>

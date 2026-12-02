@@ -1,0 +1,24 @@
+---
+import { siteConfig } from '../data/siteConfig';
+---
+<section id="about" class="section-block" aria-labelledby="about-heading">
+  <h2 id="about-heading" class="section-heading">About</h2>
+  <div class="about-layout">
+    <div class="about-prose">
+      {siteConfig.aboutParagraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+    <aside aria-label="Career Interests">
+      <h3 class="focus-heading">Areas of Interest</h3>
+      <ul class="focus-list">
+        {siteConfig.careerInterests.map((interest) => (
+          <li class="focus-item">
+            <span class="focus-dot" aria-hidden="true"></span>
+            <span>{interest}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</section>

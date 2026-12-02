@@ -1,0 +1,64 @@
+---
+// Subtle, original infrastructure topology visual for the hero right column
+---
+<div class="hero-visual" aria-hidden="true">
+  <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+    <!-- Subtle architectural grid backdrop -->
+    <defs>
+      <pattern id="hero-dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.14" />
+      </pattern>
+    </defs>
+    <rect x="16" y="16" width="388" height="308" rx="20" fill="url(#hero-dot-grid)" />
+
+    <!-- Connection paths -->
+    <path d="M210 104 L110 172" class="topo-line" />
+    <path d="M210 104 L310 172" class="topo-line" />
+    <path d="M110 172 L152 256" class="topo-line" />
+    <path d="M310 172 L268 256" class="topo-line" />
+    <path d="M110 172 L310 172" class="topo-line-dashed" />
+    <path d="M152 256 L268 256" class="topo-line-dashed" />
+
+    <!-- Core Routing / Gateway Node (Top Center) -->
+    <g class="topo-node">
+      <circle cx="210" cy="104" r="34" class="topo-ring-outer" />
+      <rect x="182" y="76" width="56" height="56" rx="14" class="topo-card-accent" />
+      <!-- Switch / Router icon -->
+      <path d="M196 98 H224 M196 110 H224 M202 93 L196 98 L202 103 M218 105 L224 110 L218 115" class="topo-stroke-inv" />
+    </g>
+
+    <!-- Virtualization Node (Mid Left) -->
+    <g class="topo-node">
+      <rect x="82" y="144" width="56" height="56" rx="14" class="topo-card" />
+      <!-- Stacked hypervisor layers -->
+      <rect x="97" y="159" width="26" height="7" rx="2" class="topo-stroke" />
+      <rect x="97" y="170" width="26" height="7" rx="2" class="topo-stroke" />
+      <rect x="97" y="181" width="26" height="7" rx="2" class="topo-stroke" />
+    </g>
+
+    <!-- Security / Monitoring Node (Mid Right) -->
+    <g class="topo-node">
+      <rect x="282" y="144" width="56" height="56" rx="14" class="topo-card" />
+      <!-- Shield / Telemetry -->
+      <path d="M310 158 L322 163 V173 C322 181 316.5 186.5 310 189 C303.5 186.5 298 181 298 173 V163 L310 158 Z" class="topo-stroke" />
+      <path d="M304 173 L308 177 L316 169" class="topo-stroke-accent" />
+    </g>
+
+    <!-- Identity / Directory Node (Bottom Left) -->
+    <g class="topo-node">
+      <rect x="124" y="228" width="56" height="56" rx="14" class="topo-card" />
+      <circle cx="152" cy="249" r="6" class="topo-stroke" />
+      <path d="M141 267 C141 261.5 145.9 258 152 258 C158.1 258 163 261.5 163 267" class="topo-stroke" />
+    </g>
+
+    <!-- Cloud / Hybrid Bridge Node (Bottom Right) -->
+    <g class="topo-node">
+      <rect x="240" y="228" width="56" height="56" rx="14" class="topo-card" />
+      <path d="M258 263 H279 C282.3 263 285 260.3 285 257 C285 253.9 282.7 251.4 279.7 251 C278.8 246.4 274.8 243 270 243 C265 243 260.9 246.7 260.1 251.5 C257.2 252 255 254.5 255 257.5 C255 260.5 256.3 263 258 263 Z" class="topo-stroke" />
+    </g>
+
+    <!-- Subtle active signal dots -->
+    <circle cx="160" cy="138" r="3" class="topo-pulse-dot" />
+    <circle cx="260" cy="138" r="3" class="topo-pulse-dot topo-delay" />
+  </svg>
+</div>

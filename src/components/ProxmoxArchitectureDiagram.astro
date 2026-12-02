@@ -1,0 +1,181 @@
+---
+// Responsive, light/dark-theme-compatible SVG architecture diagram for the Proxmox homelab
+---
+<figure class="arch-diagram-wrap">
+  <div class="arch-legend" aria-label="Diagram legend">
+    <span class="arch-legend-item">
+      <span class="legend-line legend-solid" aria-hidden="true"></span>
+      <span>Existing infrastructure</span>
+    </span>
+    <span class="arch-legend-item">
+      <span class="legend-line legend-dashed" aria-hidden="true"></span>
+      <span>Planned future development</span>
+    </span>
+  </div>
+
+  <div class="arch-svg-scroll">
+    <svg
+      viewBox="0 0 820 704"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="arch-svg"
+      role="img"
+      aria-labelledby="proxmox-arch-title proxmox-arch-desc"
+    >
+      <title id="proxmox-arch-title">Personal Proxmox Homelab Architecture Diagram</title>
+      <desc id="proxmox-arch-desc">
+        Existing infrastructure connecting an ISP Gateway, Network Router, UniFi Network Switch, Wireless Access Point, and Proxmox Server with seven independent hosted workloads, separated from four planned future development items.
+      </desc>
+
+      <defs>
+        <pattern id="arch-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.08" />
+        </pattern>
+      </defs>
+
+      <!-- Subtle background grid -->
+      <rect x="8" y="8" width="804" height="688" rx="16" class="arch-canvas" />
+      <rect x="8" y="8" width="804" height="688" rx="16" fill="url(#arch-grid)" />
+
+      <!-- ==================== ZONE 1: EXISTING INFRASTRUCTURE ==================== -->
+      <rect x="24" y="24" width="772" height="480" rx="12" class="arch-zone-existing" />
+
+      <!-- Solid Edge & Switching Links -->
+      <path d="M232 76 H296" class="arch-link-solid" />
+      <path d="M496 76 H560" class="arch-link-solid" />
+
+      <!-- Switch to Wireless Access Point & Proxmox Server (non-overlapping) -->
+      <path d="M640 106 V128 H151 V152" class="arch-link-solid" />
+      <path d="M690 106 V136 H480 V152" class="arch-link-solid" />
+
+      <!-- Proxmox Server Independent Fan-Out to All 7 Workloads -->
+      <path d="M480 220 V242 H410 V264" class="arch-link-solid" />
+      <!-- Upper bus (Row A: 4 independent drops) -->
+      <path d="M122 264 H698" class="arch-link-solid" />
+      <path d="M122 264 V288" class="arch-link-solid" />
+      <path d="M302 264 V288" class="arch-link-solid" />
+      <path d="M518 264 V288" class="arch-link-solid" />
+      <path d="M698 264 V288" class="arch-link-solid" />
+      <!-- Open center corridor trunk to Lower bus (Row B: 3 independent drops) -->
+      <path d="M410 264 V384" class="arch-link-solid" />
+      <path d="M206 384 H614" class="arch-link-solid" />
+      <path d="M206 384 V408" class="arch-link-solid" />
+      <path d="M410 384 V408" class="arch-link-solid" />
+      <path d="M614 384 V408" class="arch-link-solid" />
+
+      <!-- Row 1: Edge & Switching -->
+      <g>
+        <rect x="46" y="46" width="186" height="60" rx="10" class="arch-node-box" />
+        <text x="139" y="72" text-anchor="middle" class="arch-node-title">ISP Gateway</text>
+        <text x="139" y="92" text-anchor="middle" class="arch-node-sub">External Connectivity</text>
+      </g>
+
+      <g>
+        <rect x="296" y="46" width="200" height="60" rx="10" class="arch-node-box" />
+        <text x="396" y="72" text-anchor="middle" class="arch-node-title">Network Router</text>
+        <text x="396" y="92" text-anchor="middle" class="arch-node-sub">Routing &amp; Firewall</text>
+      </g>
+
+      <g>
+        <rect x="560" y="46" width="210" height="60" rx="10" class="arch-node-box" />
+        <text x="665" y="72" text-anchor="middle" class="arch-node-title">Network Switch</text>
+        <text x="665" y="92" text-anchor="middle" class="arch-node-sub">UniFi Managed PoE</text>
+      </g>
+
+      <!-- Row 2: Access & Hypervisor -->
+      <g>
+        <rect x="46" y="152" width="210" height="68" rx="10" class="arch-node-box" />
+        <text x="151" y="181" text-anchor="middle" class="arch-node-title">Wireless Access Point</text>
+        <text x="151" y="201" text-anchor="middle" class="arch-node-sub">UniFi Wireless (PoE)</text>
+      </g>
+
+      <g>
+        <rect x="310" y="152" width="340" height="68" rx="10" class="arch-node-accent" />
+        <text x="480" y="180" text-anchor="middle" class="arch-node-title-accent">Proxmox Server</text>
+        <text x="480" y="201" text-anchor="middle" class="arch-node-sub-accent">Proxmox VE · KVM &amp; LXC</text>
+      </g>
+
+      <!-- Hosted Workloads Label -->
+      <text x="42" y="256" class="arch-zone-label">HOSTED WORKLOADS (INDEPENDENT LAB SERVICES)</text>
+
+      <!-- Row A: 4 Independent Services -->
+      <g>
+        <rect x="42" y="288" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="122" y="316" text-anchor="middle" class="arch-node-title">AdGuard Home</text>
+        <text x="122" y="336" text-anchor="middle" class="arch-node-sub">DNS filtering</text>
+      </g>
+
+      <g>
+        <rect x="222" y="288" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="302" y="316" text-anchor="middle" class="arch-node-title">UniFi Network</text>
+        <text x="302" y="336" text-anchor="middle" class="arch-node-sub">Network management</text>
+      </g>
+
+      <g>
+        <rect x="438" y="288" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="518" y="316" text-anchor="middle" class="arch-node-title">Wazuh</text>
+        <text x="518" y="336" text-anchor="middle" class="arch-node-sub">Security monitoring</text>
+      </g>
+
+      <g>
+        <rect x="618" y="288" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="698" y="316" text-anchor="middle" class="arch-node-title">Jellyfin</text>
+        <text x="698" y="336" text-anchor="middle" class="arch-node-sub">Media services</text>
+      </g>
+
+      <!-- Row B: 3 Independent Services -->
+      <g>
+        <rect x="126" y="408" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="206" y="436" text-anchor="middle" class="arch-node-title">Docker</text>
+        <text x="206" y="456" text-anchor="middle" class="arch-node-sub">Container host</text>
+      </g>
+
+      <g>
+        <rect x="330" y="408" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="410" y="436" text-anchor="middle" class="arch-node-title">AI Docker Host</text>
+        <text x="410" y="456" text-anchor="middle" class="arch-node-sub">Configured VM</text>
+      </g>
+
+      <g>
+        <rect x="534" y="408" width="160" height="64" rx="8" class="arch-service-box" />
+        <text x="614" y="436" text-anchor="middle" class="arch-node-title">FreeLLMAPI</text>
+        <text x="614" y="456" text-anchor="middle" class="arch-node-sub">AI experimentation</text>
+      </g>
+
+      <!-- ==================== ZONE 2: PLANNED INFRASTRUCTURE ==================== -->
+      <!-- Clean dashed bridge between Existing Zone and Planned Zone -->
+      <path d="M410 504 V538" class="arch-link-dashed" />
+
+      <rect x="24" y="538" width="772" height="142" rx="12" class="arch-zone-planned" />
+      <text x="42" y="564" class="arch-zone-label-planned">PLANNED FUTURE DEVELOPMENT (SEPARATE ROADMAP — NOT YET IMPLEMENTED)</text>
+
+      <g>
+        <rect x="42" y="582" width="168" height="74" rx="8" class="arch-planned-box" />
+        <text x="126" y="613" text-anchor="middle" class="arch-node-title">Network Segmentation</text>
+        <text x="126" y="633" text-anchor="middle" class="arch-node-sub">Planned VLAN isolation</text>
+      </g>
+
+      <g>
+        <rect x="228" y="582" width="174" height="74" rx="8" class="arch-planned-box" />
+        <text x="315" y="613" text-anchor="middle" class="arch-node-title">Site-to-Site VPN</text>
+        <text x="315" y="633" text-anchor="middle" class="arch-node-sub">Planned encrypted tunnel</text>
+      </g>
+
+      <g>
+        <rect x="420" y="582" width="174" height="74" rx="8" class="arch-planned-box" />
+        <text x="507" y="613" text-anchor="middle" class="arch-node-title">Hybrid Cloud</text>
+        <text x="507" y="633" text-anchor="middle" class="arch-node-sub">Planned cloud bridge</text>
+      </g>
+
+      <g>
+        <rect x="612" y="582" width="166" height="74" rx="8" class="arch-planned-box" />
+        <text x="695" y="613" text-anchor="middle" class="arch-node-title">Automation</text>
+        <text x="695" y="633" text-anchor="middle" class="arch-node-sub">Planned IaC tooling</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="arch-caption">
+    Sanitized topology showing existing hardware and independent Proxmox workloads (solid) separated from planned future development (dashed).
+  </figcaption>
+</figure>

@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteConfig.name} — ${siteConfig.titleRole}`,
+  description = siteConfig.heroIntro
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (path: string) => {
+  if (!path || /^(?:https?:|mailto:|tel:|#)/i.test(path)) return path;
+  return `${base}/${path.replace(/^\/+/, '')}`;
+};
+
+const ogImageUrl = Astro.site
+  ? new URL(withBase(siteConfig.ogImage), Astro.site).toString()
+  : withBase(siteConfig.ogImage);
+
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
+
+const fontFaceCss = `
+@font-face{font-family:'Manrope';src:url('${withBase('/fonts/Manrope-Regular.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Manrope';src:url('${withBase('/fonts/Manrope-Medium.woff2')}') format('woff2');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'Manrope';src:url('${withBase('/fonts/Manrope-SemiBold.woff2')}') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:'Manrope';src:url('${withBase('/fonts/Manrope-Bold.woff2')}') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+`.trim();
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-setting="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content={siteConfig.name} />
+  {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+  <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  <link rel="preload" href={withBase('/fonts/Manrope-Regular.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={withBase('/fonts/Manrope-Bold.woff2')} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={fontFaceCss} />
+
+  <!-- OpenGraph & Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={siteConfig.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.titleRole}`} />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <!-- Synchronous Anti-Flash Theme Initialization -->
+  <script is:inline>
+    (function () {
+      var saved = 'system';
+      try {
+        var stored = localStorage.getItem('bhavishya-theme');
+        if (stored === 'light' || stored === 'dark' || stored === 'system') {
+          saved = stored;
+        }
+      } catch (e) {}
+      var prefersDark = false;
+      try {
+        prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {}
+      var resolved = saved === 'system' ? (prefersDark ? 'dark' : 'light') : saved;
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.documentElement.setAttribute('data-theme-setting', saved);
+    })();
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <slot />
+  <script src="../scripts/portfolioClient.ts"></script>
+</body>
+</html>

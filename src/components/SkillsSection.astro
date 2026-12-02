@@ -1,0 +1,25 @@
+---
+import { siteConfig } from '../data/siteConfig';
+---
+<section id="skills" class="section-block" aria-labelledby="skills-heading">
+  <div class="section-header">
+    <h2 id="skills-heading" class="section-heading">Technical Skills</h2>
+    <p class="section-sub">Core technologies across networking, virtualization, identity, and scripting.</p>
+  </div>
+
+  <div class="skills-grid">
+    {siteConfig.technicalSkills.map((group) => (
+      <div class="skill-group">
+        <h3 class="skill-group-title">{group.category}</h3>
+        <ul class="skill-item-list">
+          {group.items.map((item) => (
+            <li class="skill-item">
+              <span class="focus-dot" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

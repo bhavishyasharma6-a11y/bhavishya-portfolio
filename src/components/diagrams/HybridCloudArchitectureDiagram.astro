@@ -1,0 +1,122 @@
+---
+// Planned, light/dark-theme-compatible SVG architecture diagram for Hybrid Cloud Infrastructure
+---
+<figure class="arch-diagram-wrap">
+  <div class="arch-legend" aria-label="Diagram legend">
+    <span class="arch-legend-item">
+      <span class="legend-line legend-solid" aria-hidden="true"></span>
+      <span>Existing local Proxmox infrastructure</span>
+    </span>
+    <span class="arch-legend-item">
+      <span class="legend-line legend-dashed" aria-hidden="true"></span>
+      <span>Planned capstone cloud architecture (not yet deployed)</span>
+    </span>
+  </div>
+
+  <div class="arch-svg-scroll">
+    <svg
+      viewBox="0 0 820 556"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="arch-svg"
+      role="img"
+      aria-labelledby="hybrid-cloud-arch-title hybrid-cloud-arch-desc"
+    >
+      <title id="hybrid-cloud-arch-title">Planned Hybrid Cloud Capstone Architecture Diagram</title>
+      <desc id="hybrid-cloud-arch-desc">
+        Planned Capstone Architecture — Not Yet Deployed. Distinguishes existing Local Proxmox Infrastructure in a solid upper zone connected via dashed links to a proposed cloud zone containing Secure Site-to-Site VPN, Cloud Virtual Network, Network Segmentation, Centralized IAM, Monitoring, and Infrastructure Automation.
+      </desc>
+
+      <defs>
+        <pattern id="hybrid-cloud-arch-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.08" />
+        </pattern>
+      </defs>
+
+      <!-- Subtle background grid -->
+      <rect x="8" y="8" width="804" height="540" rx="16" class="arch-canvas" />
+      <rect x="8" y="8" width="804" height="540" rx="16" fill="url(#hybrid-cloud-arch-grid)" />
+
+      <!-- ==================== ZONE 1: EXISTING LOCAL PROXMOX ==================== -->
+      <rect x="24" y="24" width="772" height="162" rx="12" class="arch-zone-existing" />
+      <text x="44" y="48" class="arch-zone-label">EXISTING LOCAL INFRASTRUCTURE (ON-PREMISES PROXMOX HOMELAB)</text>
+
+      <!-- Solid Link: Local Proxmox Infrastructure <-> Local Network Gateway -->
+      <path d="M354 108 H466" class="arch-link-solid" />
+      <text x="410" y="98" text-anchor="middle" class="arch-node-sub">Local LAN</text>
+
+      <g>
+        <rect x="64" y="72" width="290" height="72" rx="10" class="arch-node-accent" />
+        <text x="209" y="102" text-anchor="middle" class="arch-node-title-accent">Local Proxmox Infrastructure</text>
+        <text x="209" y="123" text-anchor="middle" class="arch-node-sub-accent">Proxmox VE · KVM &amp; LXC Workloads</text>
+      </g>
+
+      <g>
+        <rect x="466" y="72" width="290" height="72" rx="10" class="arch-node-box" />
+        <text x="611" y="102" text-anchor="middle" class="arch-node-title">Local Network Gateway</text>
+        <text x="611" y="123" text-anchor="middle" class="arch-node-sub">Routing, Firewall &amp; Local Services</text>
+      </g>
+
+      <!-- ==================== DASHED BRIDGE TO PROPOSED CLOUD ==================== -->
+      <path d="M410 186 V240" class="arch-link-dashed" />
+      <text x="424" y="218" class="arch-node-sub">Planned Encrypted Hybrid Link (Not Yet Deployed)</text>
+
+      <!-- ==================== ZONE 2: PROPOSED CLOUD ZONE ==================== -->
+      <rect x="24" y="240" width="772" height="292" rx="12" class="arch-zone-planned" />
+      <text x="44" y="266" class="arch-zone-label-planned">PLANNED CAPSTONE ARCHITECTURE — NOT YET DEPLOYED (PROPOSED CLOUD ZONE)</text>
+
+      <!-- Dashed Internal Links inside Proposed Cloud Zone -->
+      <!-- Row A horizontal links -->
+      <path d="M268 333 H298" class="arch-link-dashed" />
+      <path d="M522 333 H552" class="arch-link-dashed" />
+      <!-- Cloud Virtual Network fan-out to Row B services -->
+      <path d="M410 374 V399" class="arch-link-dashed" />
+      <path d="M156 399 H664" class="arch-link-dashed" />
+      <path d="M156 399 V424" class="arch-link-dashed" />
+      <path d="M410 399 V424" class="arch-link-dashed" />
+      <path d="M664 399 V424" class="arch-link-dashed" />
+
+      <!-- Row A: Hybrid Connectivity & Cloud Networking -->
+      <g>
+        <rect x="44" y="292" width="224" height="82" rx="8" class="arch-planned-box" />
+        <text x="156" y="327" text-anchor="middle" class="arch-node-title">Secure Site-to-Site VPN</text>
+        <text x="156" y="348" text-anchor="middle" class="arch-node-sub">Planned encrypted tunnel</text>
+      </g>
+
+      <g>
+        <rect x="298" y="292" width="224" height="82" rx="8" class="arch-planned-box" />
+        <text x="410" y="327" text-anchor="middle" class="arch-node-title">Cloud Virtual Network</text>
+        <text x="410" y="348" text-anchor="middle" class="arch-node-sub">Planned hybrid routing &amp; DNS</text>
+      </g>
+
+      <g>
+        <rect x="552" y="292" width="224" height="82" rx="8" class="arch-planned-box" />
+        <text x="664" y="327" text-anchor="middle" class="arch-node-title">Network Segmentation</text>
+        <text x="664" y="348" text-anchor="middle" class="arch-node-sub">Planned subnets &amp; policies</text>
+      </g>
+
+      <!-- Row B: Identity, Observability & Automation -->
+      <g>
+        <rect x="44" y="424" width="224" height="82" rx="8" class="arch-planned-box" />
+        <text x="156" y="459" text-anchor="middle" class="arch-node-title">Centralized IAM</text>
+        <text x="156" y="480" text-anchor="middle" class="arch-node-sub">Planned identity &amp; RBAC</text>
+      </g>
+
+      <g>
+        <rect x="298" y="424" width="224" height="82" rx="8" class="arch-planned-box" />
+        <text x="410" y="459" text-anchor="middle" class="arch-node-title">Monitoring</text>
+        <text x="410" y="480" text-anchor="middle" class="arch-node-sub">Planned logs &amp; health alerts</text>
+      </g>
+
+      <g>
+        <rect x="552" y="424" width="224" height="82" rx="8" class="arch-planned-box" />
+        <text x="664" y="459" text-anchor="middle" class="arch-node-title">Infrastructure Automation</text>
+        <text x="664" y="480" text-anchor="middle" class="arch-node-sub">Planned repeatable IaC</text>
+      </g>
+    </svg>
+  </div>
+
+  <figcaption class="arch-caption">
+    Planned Capstone Architecture — Not Yet Deployed. Distinguishes existing Local Proxmox Infrastructure (solid) connected via dashed paths to the proposed cloud zone (Cloud Virtual Network, Secure Site-to-Site VPN, Network Segmentation, Centralized IAM, Monitoring, and Infrastructure Automation).
+  </figcaption>
+</figure>

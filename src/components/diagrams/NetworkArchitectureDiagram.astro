@@ -1,0 +1,136 @@
+---
+// Conceptual, light/dark-theme-compatible SVG architecture diagram for Network Infrastructure & IT Operations
+---
+<figure class="arch-diagram-wrap">
+  <div class="arch-legend" aria-label="Diagram legend">
+    <span class="arch-legend-item">
+      <span class="legend-line legend-solid" aria-hidden="true"></span>
+      <span>Wired &amp; logical network paths</span>
+    </span>
+    <span class="arch-legend-item">
+      <span class="legend-line legend-dashed" aria-hidden="true"></span>
+      <span>Wireless &amp; point-to-point radio links</span>
+    </span>
+  </div>
+
+  <div class="arch-svg-scroll">
+    <svg
+      viewBox="0 0 820 508"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="arch-svg"
+      role="img"
+      aria-labelledby="network-arch-title network-arch-desc"
+    >
+      <title id="network-arch-title">Conceptual Network Infrastructure Architecture Diagram</title>
+      <desc id="network-arch-desc">
+        Conceptual Architecture — Not an Actual Employer Topology. Illustrates routing and NAT concepts, UniFi managed switching, UniFi wireless access points, wired access ports, a point-to-point wireless link, and VLAN segmentation separating wireless clients, wired clients, POS terminals, and IP cameras with NVR.
+      </desc>
+
+      <defs>
+        <pattern id="network-arch-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="currentColor" opacity="0.08" />
+        </pattern>
+      </defs>
+
+      <!-- Subtle background grid -->
+      <rect x="8" y="8" width="804" height="492" rx="16" class="arch-canvas" />
+      <rect x="8" y="8" width="804" height="492" rx="16" fill="url(#network-arch-grid)" />
+
+      <!-- Outer Conceptual Topology Zone -->
+      <rect x="24" y="24" width="772" height="460" rx="12" class="arch-zone-existing" />
+      <text x="44" y="48" class="arch-zone-label">CONCEPTUAL ARCHITECTURE — NOT AN ACTUAL EMPLOYER TOPOLOGY</text>
+
+      <!-- Tier 1 Link: Edge Router & NAT <-> UniFi Managed Switch -->
+      <path d="M360 101 H460" class="arch-link-solid" />
+
+      <!-- Tier 1 -> Tier 2: UniFi Managed Switch Fan-Out (non-overlapping) -->
+      <path d="M588 134 V162" class="arch-link-solid" />
+      <path d="M152 162 H668" class="arch-link-solid" />
+      <path d="M152 162 V188" class="arch-link-solid" />
+      <path d="M410 162 V188" class="arch-link-solid" />
+      <path d="M668 162 V188" class="arch-link-solid" />
+
+      <!-- Inner VLAN Segmentation Zone -->
+      <rect x="44" y="310" width="732" height="154" rx="10" class="arch-zone-existing" />
+
+      <!-- Tier 2 -> Tier 3 Links (strictly non-overlapping) -->
+      <!-- UniFi Wireless APs -> Wireless Clients (wireless dashed) -->
+      <path d="M140 254 V334" class="arch-link-dashed" />
+
+      <!-- Wired Access & PoE -> Wired Clients, POS Terminals, Local IP Cameras & NVR (wired solid) -->
+      <path d="M410 254 V280" class="arch-link-solid" />
+      <path d="M320 280 H645" class="arch-link-solid" />
+      <path d="M320 280 V334" class="arch-link-solid" />
+      <path d="M500 280 V334" class="arch-link-solid" />
+      <path d="M645 280 V334" class="arch-link-solid" />
+
+      <!-- Point-to-Point Wireless Link -> Remote Surveillance / Site Link (wireless dashed) -->
+      <path d="M715 254 V334" class="arch-link-dashed" />
+
+      <!-- Row 1: Routing/NAT & Core Switching -->
+      <g>
+        <rect x="104" y="68" width="256" height="66" rx="10" class="arch-node-box" />
+        <text x="232" y="96" text-anchor="middle" class="arch-node-title">Edge Router &amp; NAT</text>
+        <text x="232" y="116" text-anchor="middle" class="arch-node-sub">Routing, NAT / PAT &amp; Firewall</text>
+      </g>
+
+      <g>
+        <rect x="460" y="68" width="256" height="66" rx="10" class="arch-node-accent" />
+        <text x="588" y="96" text-anchor="middle" class="arch-node-title-accent">UniFi Managed Switch</text>
+        <text x="588" y="116" text-anchor="middle" class="arch-node-sub-accent">Managed PoE &amp; VLAN Trunks</text>
+      </g>
+
+      <!-- Row 2: Wireless, Wired Access & Point-to-Point Bridge -->
+      <g>
+        <rect x="44" y="188" width="216" height="66" rx="10" class="arch-node-box" />
+        <text x="152" y="216" text-anchor="middle" class="arch-node-title">UniFi Wireless APs</text>
+        <text x="152" y="236" text-anchor="middle" class="arch-node-sub">Multi-SSID · VLAN Mapped</text>
+      </g>
+
+      <g>
+        <rect x="302" y="188" width="216" height="66" rx="10" class="arch-node-box" />
+        <text x="410" y="216" text-anchor="middle" class="arch-node-title">Wired Access &amp; PoE</text>
+        <text x="410" y="236" text-anchor="middle" class="arch-node-sub">Switch Port VLAN Profiles</text>
+      </g>
+
+      <g>
+        <rect x="560" y="188" width="216" height="66" rx="10" class="arch-node-box" />
+        <text x="668" y="216" text-anchor="middle" class="arch-node-title">Point-to-Point Link</text>
+        <text x="668" y="236" text-anchor="middle" class="arch-node-sub">Wireless Building Bridge</text>
+      </g>
+
+      <!-- Row 3: Segmented Endpoints inside VLAN Zone -->
+      <g>
+        <rect x="60" y="334" width="160" height="72" rx="8" class="arch-service-box" />
+        <text x="140" y="365" text-anchor="middle" class="arch-node-title">Wireless Clients</text>
+        <text x="140" y="385" text-anchor="middle" class="arch-node-sub">Staff &amp; Guest Wi-Fi</text>
+      </g>
+
+      <g>
+        <rect x="240" y="334" width="160" height="72" rx="8" class="arch-service-box" />
+        <text x="320" y="365" text-anchor="middle" class="arch-node-title">Wired Clients</text>
+        <text x="320" y="385" text-anchor="middle" class="arch-node-sub">Workstations &amp; Devices</text>
+      </g>
+
+      <g>
+        <rect x="420" y="334" width="160" height="72" rx="8" class="arch-service-box" />
+        <text x="500" y="365" text-anchor="middle" class="arch-node-title">POS Terminals</text>
+        <text x="500" y="385" text-anchor="middle" class="arch-node-sub">Isolated POS VLAN</text>
+      </g>
+
+      <g>
+        <rect x="600" y="334" width="160" height="72" rx="8" class="arch-service-box" />
+        <text x="680" y="365" text-anchor="middle" class="arch-node-title">IP Cameras &amp; NVR</text>
+        <text x="680" y="385" text-anchor="middle" class="arch-node-sub">Surveillance VLAN</text>
+      </g>
+
+      <!-- VLAN Zone Bottom Label -->
+      <text x="60" y="444" class="arch-zone-label">VLAN SEGMENTATION — LOGICAL ISOLATION ACROSS WIRED, WIRELESS, POS &amp; SURVEILLANCE</text>
+    </svg>
+  </div>
+
+  <figcaption class="arch-caption">
+    Conceptual Architecture — Not an Actual Employer Topology. Illustrates general routing and NAT concepts, UniFi switching and wireless, VLAN segmentation, point-to-point bridging, POS terminals, and IP cameras with NVR.
+  </figcaption>
+</figure>

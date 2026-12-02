@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+portfolio evidence SS/
+src/data/projectDrafts.ts
+.DS_Store
+Thumbs.db

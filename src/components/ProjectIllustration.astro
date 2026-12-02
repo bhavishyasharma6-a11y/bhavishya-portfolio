@@ -1,0 +1,56 @@
+---
+import type { ProjectIllustration } from '../data/projects';
+
+interface Props {
+  type: ProjectIllustration;
+}
+
+const { type } = Astro.props;
+---
+<div class="proj-emblem" aria-hidden="true">
+  {type === 'proxmox' && (
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <rect x="6" y="7" width="24" height="6" rx="2" stroke="currentColor" stroke-width="1.6" />
+      <rect x="6" y="15" width="24" height="6" rx="2" stroke="currentColor" stroke-width="1.6" />
+      <rect x="6" y="23" width="24" height="6" rx="2" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="10" cy="10" r="1" fill="currentColor" />
+      <circle cx="10" cy="18" r="1" fill="currentColor" />
+      <circle cx="10" cy="26" r="1" fill="currentColor" />
+    </svg>
+  )}
+  {type === 'network' && (
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <circle cx="18" cy="9" r="3" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="9" cy="26" r="3" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="27" cy="26" r="3" stroke="currentColor" stroke-width="1.6" />
+      <path d="M18 12v5m0 0-7.5 6.5M18 17l7.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  )}
+  {type === 'security' && (
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <path d="M18 6l10 4v8c0 6.5-4.3 10.7-10 12.5C12.3 28.7 8 24.5 8 18v-8l10-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M13.5 18l3 3 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+  {type === 'hyperv' && (
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <rect x="6" y="8" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
+      <rect x="20" y="8" width="10" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
+      <path d="M16 14h4M11 20v5h14v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <rect x="14" y="25" width="8" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+    </svg>
+  )}
+  {type === 'iam' && (
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <circle cx="18" cy="11" r="4" stroke="currentColor" stroke-width="1.6" />
+      <path d="M10 26c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M26 11h4m-2-2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  )}
+  {type === 'cloud' && (
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="proj-svg">
+      <path d="M11 25h14.5a4.5 4.5 0 0 0 .8-8.9A6.5 6.5 0 0 0 13.7 14 5 5 0 0 0 11 25z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M15 29h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2" />
+    </svg>
+  )}
+</div>
